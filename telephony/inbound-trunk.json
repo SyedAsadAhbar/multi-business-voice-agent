@@ -1,0 +1,6 @@
+{
+  "trunk": {
+    "name": "Twilio inbound",
+    "numbers": ["+19782933407"]
+  }
+}

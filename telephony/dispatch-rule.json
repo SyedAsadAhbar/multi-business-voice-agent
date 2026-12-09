@@ -1,0 +1,14 @@
+{
+  "dispatch_rule": {
+    "name": "Twilio to my-agent",
+    "trunk_ids": ["ST_RmNkdK63FrwT"],
+    "rule": {
+      "dispatch_rule_individual": {
+        "room_prefix": "call-"
+      }
+    },
+    "room_config": {
+      "agents": [{ "agent_name": "my-agent" }]
+    }
+  }
+}

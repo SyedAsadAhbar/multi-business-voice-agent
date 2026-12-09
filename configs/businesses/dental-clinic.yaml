@@ -4,7 +4,8 @@
 slug: dental-clinic
 name: BrightSmile Dental
 phone_numbers:
-  - "+1 555 000 0002"   # placeholder: replace with your real LiveKit SIP number
+  - "+1 978 293 3407"   # real Twilio number (LiveKit inbound trunk ST_RmNkdK63FrwT)
+  - "+1 555 000 0002"   # placeholder kept for local testing (TEST_CALLED_PHONE)
 
 agent_name: Emma
 greeting: "Greet the caller warmly as Emma from BrightSmile Dental and ask how you can help today."

@@ -6,7 +6,7 @@ Built with [LiveKit Agents](https://docs.livekit.io/agents/) for Python on LiveK
 | Dialed number   | Business                | Agent |
 |-----------------|-------------------------|-------|
 | +1 555 000 0001 | ShieldPro Pest Control  | Sarah (+ Mike, quote specialist) |
-| +1 555 000 0002 | BrightSmile Dental      | Emma |
+| +1 978 293 3407 (Twilio) / +1 555 000 0002 (test) | BrightSmile Dental | Emma |
 
 Each business is a YAML file in `configs/businesses/`, with its own prompt, hours,
 tools, knowledge base, and transfer line. Features: phone-number routing, knowledge
@@ -38,11 +38,32 @@ silence handling, and hang-up.
    lk agent dev
    ```
 
-## Phone numbers
+## Phone calls (Twilio)
 
-The numbers in the YAML files are placeholders. To take real calls, get numbers through
-[LiveKit telephony](https://docs.livekit.io/telephony/), dispatch calls to the agent named
-`my-agent`, and put each real number in its business's `phone_numbers` list.
+The dental clinic answers a real Twilio number; pest control still uses a placeholder.
+The call path is: **Twilio number → Twilio Elastic SIP trunk → LiveKit inbound trunk →
+dispatch rule → `my-agent` → routed by dialed number.**
+
+1. **Twilio:** buy a number, create an Elastic SIP trunk, set its Origination URI to your
+   LiveKit SIP URI (`sip:<project-id-without-p_>.sip.livekit.cloud;transport=tcp`), and add
+   the number to the trunk. Turn on **Call Transfer (SIP REFER)** for human transfer.
+2. **LiveKit:** create the inbound trunk and dispatch rule from the files in `telephony/`
+   (put your own number and trunk ID in them first):
+
+   ```powershell
+   lk sip inbound create telephony\inbound-trunk.json
+   lk sip dispatch create telephony\dispatch-rule.json
+   ```
+
+3. **Config:** add the number to the business's `phone_numbers` in `configs/businesses/`.
+4. **Run the agent under the production deployment.** Phone calls only go to production;
+   plain `lk agent dev` registers under a private `dev-…` deployment, and calls just ring:
+
+   ```powershell
+   lk agent dev --deployment production
+   ```
+
+   For always-on hosting, deploy it to LiveKit Cloud with `lk agent create`.
 
 ## Testing
 
