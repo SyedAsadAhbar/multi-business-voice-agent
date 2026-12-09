@@ -1,0 +1,64 @@
+# BrightSmile Dental (fictional), a family dental clinic in the US.
+# Calls to the numbers below are answered by this business's agent.
+
+slug: dental-clinic
+name: BrightSmile Dental
+phone_numbers:
+  - "+1 555 000 0002"   # placeholder: replace with your real LiveKit SIP number
+
+agent_name: Emma
+greeting: "Greet the caller warmly as Emma from BrightSmile Dental and ask how you can help today."
+instructions: |
+  BrightSmile Dental is a family dental clinic. We offer cleanings and checkups, fillings,
+  teeth whitening, root canals, crowns, and emergency visits.
+
+  # Your job
+  1. Find out why the caller is calling and whether they are a new or existing patient.
+  2. Collect their name and phone number, then save them as a lead.
+  3. If they ask whether we take their insurance, check it with check_insurance.
+  4. To book, collect the service, date, and time, read it back, and book once they confirm.
+
+  Never diagnose or give medical advice. For severe pain, swelling, or bleeding, offer the
+  earliest emergency appointment. If symptoms sound life-threatening, tell them to call nine one one.
+
+voice:
+  keyterms: ["BrightSmile", "root canal", "crown", "whitening", "Delta Dental"]
+
+hours:
+  timezone: "America/Chicago"
+  open_hour: 8
+  close_hour: 17
+  days: [0, 1, 2, 3, 4]   # Monday to Friday
+
+booking:
+  slots: ["8 AM", "10 AM", "1 PM", "3 PM"]
+  services: ["cleaning", "checkup", "filling", "whitening", "root canal", "crown", "emergency"]
+  require_address: false
+
+transfer:
+  enabled: true
+  phone: "+1 555 000 0102"   # placeholder: the front desk line a human answers
+
+knowledge_base:
+  enabled: true
+  path: knowledge/dental-clinic
+
+# The default tools plus one dental-only tool.
+tools:
+  - search_knowledge_base
+  - save_lead
+  - book_appointment
+  - check_insurance
+  - transfer_to_human
+  - get_current_time
+  - end_call
+
+# Data for the business-specific tool check_insurance (tools/dental.py).
+settings:
+  accepted_insurance:
+    - Delta Dental
+    - Cigna
+    - Aetna
+    - MetLife
+    - Guardian
+    - United Healthcare

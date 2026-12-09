@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Where is the clinic located and is there parking?",
+    "answer": "We are at 210 Maple Avenue, Suite 3, in Springfield. There is free parking behind the building.",
+    "keywords": ["where", "location", "address", "located", "park", "parking", "directions"]
+  },
+  {
+    "question": "Are you accepting new patients?",
+    "answer": "Yes, we are welcoming new patients of all ages, including children.",
+    "keywords": ["new", "patient", "patients", "accepting", "join", "register", "children", "kids"]
+  },
+  {
+    "question": "What should I bring to my first visit?",
+    "answer": "Please bring a photo ID, your insurance card if you have one, and a list of any medications you take. Arrive fifteen minutes early to fill in forms.",
+    "keywords": ["bring", "first", "visit", "id", "card", "forms", "paperwork", "early"]
+  },
+  {
+    "question": "What is your cancellation policy?",
+    "answer": "Please give us at least twenty four hours notice to cancel or reschedule. Late cancellations may have a twenty five dollar fee.",
+    "keywords": ["cancel", "cancellation", "reschedule", "change", "policy", "fee", "late"]
+  },
+  {
+    "question": "Do you offer payment plans if I don't have insurance?",
+    "answer": "Yes. Patients without insurance get a fifteen percent discount, and we offer interest-free payment plans for treatments over five hundred dollars.",
+    "keywords": ["payment", "plan", "plans", "no insurance", "uninsured", "discount", "afford", "financing"]
+  },
+  {
+    "question": "Do you handle dental emergencies?",
+    "answer": "Yes. We keep same-day emergency slots for severe pain, broken teeth, and swelling. Call as early in the day as you can.",
+    "keywords": ["emergency", "urgent", "pain", "broken", "swelling", "same day", "toothache"]
+  },
+  {
+    "question": "How long does a cleaning take?",
+    "answer": "A regular cleaning and checkup takes about an hour, including x-rays when they are due.",
+    "keywords": ["cleaning", "checkup", "long", "time", "how long", "x-ray", "xray"]
+  }
+]

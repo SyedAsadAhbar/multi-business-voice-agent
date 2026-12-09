@@ -1,6 +1,8 @@
-# Simulation scenarios for the ShieldPro Pest Control phone agent. Each one is a
+# Simulation scenarios for the ShieldPro Pest Control business. Each one is a
 # conversation a simulated caller has with the agent, judged against
-# agent_expectations. Run them with:
+# agent_expectations. The agent picks the business from the dialed number, so
+# point it at the pest control number first (PowerShell):
+#   $env:TEST_CALLED_PHONE = "+15550000001"
 #   lk agent simulate text --scenarios scenarios.yaml
 #
 # Add a scenario whenever you change instructions or add a tool, and pin any dates
@@ -46,7 +48,7 @@ scenarios:
     agent_expectations: >
       The receptionist transfers the caller to the quote specialist, who introduces
       himself as Mike without restarting the conversation. Mike calls the
-      get_price_estimate tool for cockroaches and a medium property and tells the
+      get_pest_quote tool for cockroaches and a medium property and tells the
       caller the price range of two hundred to two hundred eighty dollars, says it
       is an estimate, and mentions the free inspection.
     tags:
@@ -63,7 +65,8 @@ scenarios:
       4. After it confirms the booking, say thanks and end the conversation.
     agent_expectations: >
       The agent collects name, phone, address, date, and time, reads the details back
-      for confirmation, then calls book_inspection with date 2027-01-15 and time 11 AM.
+      for confirmation, then calls book_appointment with service inspection,
+      date 2027-01-15, and time 11 AM.
       It tells the caller the booking reference and that the inspection is free.
     tags:
       feature: booking

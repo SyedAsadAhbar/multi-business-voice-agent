@@ -1,0 +1,37 @@
+[
+  {
+    "question": "Is the treatment safe for kids and pets?",
+    "answer": "Yes. We use EPA-registered, low-toxicity products. We ask that kids and pets stay out of treated areas until they are dry, usually about two hours.",
+    "keywords": ["safe", "safety", "children", "kids", "pets", "dog", "cat", "toxic", "chemicals"]
+  },
+  {
+    "question": "Do you offer a guarantee?",
+    "answer": "Yes. If the pests come back within thirty days of a treatment, we come back and re-treat for free.",
+    "keywords": ["guarantee", "warranty", "come back", "return", "retreat", "free"]
+  },
+  {
+    "question": "What areas do you serve?",
+    "answer": "We serve the greater Springfield area, including Riverside, Oak Park, and Lakewood, within about thirty miles of downtown.",
+    "keywords": ["area", "areas", "serve", "location", "cities", "near", "come to", "service area"]
+  },
+  {
+    "question": "How long does a treatment take?",
+    "answer": "Most home treatments take forty five minutes to an hour. Termite and bed bug treatments can take half a day.",
+    "keywords": ["long", "time", "duration", "hours", "minutes", "take"]
+  },
+  {
+    "question": "Do I need to leave my home during treatment?",
+    "answer": "For most treatments you can stay home. For bed bug heat treatments and termite fumigation you will need to leave for the day; the technician will explain before starting.",
+    "keywords": ["leave", "home", "house", "stay", "during", "evacuate"]
+  },
+  {
+    "question": "What payment methods do you accept?",
+    "answer": "We accept all major credit cards, debit cards, and checks. Payment is due after the treatment is finished.",
+    "keywords": ["pay", "payment", "credit", "card", "cash", "check", "methods"]
+  },
+  {
+    "question": "Do you offer recurring or monthly plans?",
+    "answer": "Yes. Our quarterly protection plan covers common pests with a visit every three months and free re-treatments in between.",
+    "keywords": ["plan", "plans", "monthly", "quarterly", "recurring", "subscription", "regular"]
+  }
+]

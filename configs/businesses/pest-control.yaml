@@ -1,0 +1,82 @@
+# ShieldPro Pest Control (fictional), on-site pest treatment in the US.
+# Calls to the numbers below are answered by this business's agent.
+
+slug: pest-control
+name: ShieldPro Pest Control
+phone_numbers:
+  - "+1 555 000 0001"   # placeholder: replace with your real LiveKit SIP number
+
+agent_name: Sarah
+greeting: "Greet the caller warmly as Sarah from ShieldPro Pest Control and ask how you can help with their pest problem."
+instructions: |
+  We treat ants, cockroaches, spiders, rodents, bed bugs, termites, wasps, and mosquitoes
+  for homes and businesses. Inspections are free.
+
+  # Your job
+  1. Find out what pest the caller has and how bad it is.
+  2. Collect their name and phone number, then save them as a lead.
+  3. If they ask about price, cost, or an estimate, transfer them to the quote specialist.
+  4. If they want a visit, collect the address, date, and time, read it all back,
+     and book a free inspection once they confirm.
+
+  Never give advice on using pesticides yourself; offer an inspection instead.
+
+voice:
+  keyterms: ["ShieldPro", "termites", "cockroaches", "bed bugs", "rodents"]
+
+hours:
+  timezone: "America/New_York"
+  open_hour: 8
+  close_hour: 18
+  days: [0, 1, 2, 3, 4, 5]   # Monday to Saturday
+
+booking:
+  slots: ["9 AM", "11 AM", "1 PM", "3 PM", "5 PM"]
+  services: ["inspection"]
+  require_address: true
+
+transfer:
+  enabled: true
+  phone: "+1 555 000 0101"   # placeholder: the office line a human answers
+
+knowledge_base:
+  enabled: true
+  path: knowledge/pest-control
+
+# Uses the default tool list, plus a specialist with its own quoting tool.
+specialists:
+  - id: quote_specialist
+    name: Mike
+    handoff_when: "Transfer the caller to Mike, the quote specialist, when they ask about price, cost, or an estimate."
+    instructions: |
+      You are Mike, the quote specialist at ShieldPro Pest Control.
+      The caller was just transferred from Sarah at reception, so don't greet them like a new call.
+      1. Find out the pest and property size: small, medium, large, or commercial.
+         Use what the caller already said instead of asking again.
+      2. Get the estimate with get_pest_quote and explain it simply. Always say it is an
+         estimate and the final price is confirmed at the free inspection.
+      3. Offer to book the free inspection: collect name, phone, address, date, and time,
+         read it back, and book once they confirm.
+    tools:
+      - get_pest_quote
+      - book_appointment
+      - save_lead
+      - transfer_to_human
+      - end_call
+
+# Data for the business-specific tool get_pest_quote (tools/pest_control.py).
+settings:
+  base_prices_usd:
+    ants: 150
+    cockroaches: 200
+    spiders: 140
+    rodents: 250
+    bed bugs: 450
+    termites: 600
+    wasps: 175
+    mosquitoes: 120
+  size_multipliers:
+    small: 0.85
+    medium: 1.0
+    large: 1.3
+    commercial: 2.0
